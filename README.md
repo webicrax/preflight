@@ -1,48 +1,46 @@
 # claude-skills
 
-Claude ke liye skills. Skill ek chhoti si file hoti hai jis mein kisi kaam ki poori hidayat likhi hoti hai, taake har dafa sab kuch dobara na batana pare.
-
-*Skills for Claude, written in Roman Urdu. The first one, `site-check`, reviews a website before it goes live.*
+Skills for Claude. A skill is a small file with full instructions for one job, so you don't have to explain it again every time.
 
 ## Skills
 
-| Skill | Kaam |
+| Skill | What it does |
 | --- | --- |
-| [site-check](site-check/SKILL.md) | Website ko live karne se pehle security, paths, mobile aur SEO ke liye check karta hai |
+| [site-check](site-check/SKILL.md) | Checks a website for security, path, mobile and SEO problems before it goes live |
 
 ## site-check
 
-Project ka code parh kar batata hai ke website live karne ke liye tayyar hai ya nahi.
+Reads your project's code and tells you whether the website is ready to go live. The skill file is written in Roman Urdu.
 
-### Kya check karta hai
+### What it checks
 
 **Security**
-- JavaScript ya HTML mein nazar aane wali API keys aur passwords
-- SQL queries jo prepared statements ke baghair hon
-- XSS, yaani user ka input jo escape kiye baghair print ho
-- Admin pages jo login ke baghair khul jayein
-- Forms mein CSRF token, aur file upload ki limit
-- Public folder mein pari `.env`, `.sql`, `.zip` ya `.git`
-- Live site par on `display_errors`
+- API keys and passwords visible in JavaScript or HTML
+- SQL queries without prepared statements
+- User input printed without escaping (XSS)
+- Admin pages that open without a login
+- CSRF tokens in forms, and type and size limits on file uploads
+- `.env`, `.sql`, `.zip` or `.git` left in a public folder
+- `display_errors` left on in production
 
-**Live hone par tootne wali cheezein**
-- Code mein reh gaye `localhost` ya computer ke path
-- Subfolder mein na chalne wale links aur images
-- File names mein bare aur chote huroof ka farq
-- Supplier API band hone par page ka crash hona
+**Things that break after launch**
+- `localhost` or local computer paths left in the code
+- Links and images that fail in a subfolder
+- Upper and lower case mismatches in file names
+- Pages that crash when a supplier API is down
 
-**Mobile, speed aur SEO**
-- Viewport tag aur chhoti screen ka layout
-- 1 MB se bari images aur 3D files
-- Title, meta description aur alt text
+**Mobile, speed and SEO**
+- Viewport tag and small-screen layout
+- Images and 3D files over 1 MB
+- Title, meta description and alt text
 
-### Report mein kya milta hai
+### What the report contains
 
-1. Seedha faisla: **LIVE KAR SAKTE HAIN** ya **ABHI NAHI**
-2. Masle ahmiyat ke hisab se, file, line number aur fix ke saath
-3. Woh cheezein jo check na ho sakin
+1. A clear verdict: **LIVE KAR SAKTE HAIN** (ready to go live) or **ABHI NAHI** (not yet)
+2. Problems in order of importance, each with the file, line number and fix
+3. Anything that could not be checked
 
-Skill ko hidayat hai ke poochhe baghair koi file change na kare, aur report mein kisi password ya API key ki poori value na likhe.
+The skill tells Claude not to change any file without asking, and never to write a full password or API key in the report.
 
 ## Install
 
@@ -54,28 +52,28 @@ mkdir -p ~/.claude/skills
 cp -r claude-skills/site-check ~/.claude/skills/
 ```
 
-Windows par `site-check` folder ko copy kar ke apne user folder ke andar `.claude\skills` mein rakh dein.
+On Windows, copy the `site-check` folder into `.claude\skills` inside your user folder.
 
 ### Claude app
 
-`site-check` folder ki zip bana kar apni skills mein upload karein.
+Zip the `site-check` folder and upload it to your skills.
 
-## Istemal
+## Usage
 
-Claude Code mein project folder khol kar likhein:
+In Claude Code, open your project folder and type:
 
 ```
 /site-check
 ```
 
-Sirf ek hissa check karna ho to:
+To check only one part:
 
 ```
 /site-check admin
 ```
 
-Claude app mein project ki files de kar likhein: **site check karo**
+In the Claude app, attach your project files and write: **site check karo**
 
-## Yaad rahe
+## Note
 
-Yeh skill code parh kar masle dhoondta hai, is liye kuch cheezein reh bhi sakti hain. Live karne se pehle login, forms aur payment khud bhi chala kar dekh lein.
+This skill finds problems by reading code, so it can miss some. Test logins, forms and payments yourself before going live.
