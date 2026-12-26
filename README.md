@@ -6,9 +6,9 @@ Skills for Claude. A skill is a small file with full instructions for one job, s
 
 | Skill | What it does |
 | --- | --- |
-| [site-check](site-check/SKILL.md) | Checks a website for security, path, mobile and SEO problems before it goes live |
+| [webicrax-preflight](webicrax-preflight/SKILL.md) | Checks a website for security, path, mobile and SEO problems before it goes live |
 
-## site-check
+## webicrax-preflight
 
 Reads your project's code and tells you whether the website is ready to go live. The skill file is written in Roman Urdu.
 
@@ -49,27 +49,27 @@ The skill tells Claude not to change any file without asking, and never to write
 ```bash
 git clone https://github.com/webicrax/claude-skills.git
 mkdir -p ~/.claude/skills
-cp -r claude-skills/site-check ~/.claude/skills/
+cp -r claude-skills/webicrax-preflight ~/.claude/skills/
 ```
 
-On Windows, copy the `site-check` folder into `.claude\skills` inside your user folder.
+On Windows, copy the `webicrax-preflight` folder into `.claude\skills` inside your user folder.
 
 ### Claude app
 
-Zip the `site-check` folder and upload it to your skills.
+Zip the `webicrax-preflight` folder and upload it to your skills.
 
 ## Usage
 
 In Claude Code, open your project folder and type:
 
 ```
-/site-check
+/webicrax-preflight
 ```
 
 To check only one part:
 
 ```
-/site-check admin
+/webicrax-preflight admin
 ```
 
 In the Claude app, attach your project files and write: **site check karo**
