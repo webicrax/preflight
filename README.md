@@ -1,18 +1,8 @@
-# claude-skills
+# preflight
 
-Skills for Claude. A skill is a small file with full instructions for one job, so you don't have to explain it again every time.
+A skill for Claude that checks a website before it goes live. It reads your project's code and tells you whether the website is ready to go live. The [skill file](preflight/SKILL.md) is written in Roman Urdu.
 
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| [preflight](preflight/SKILL.md) | Checks a website for security, path, mobile and SEO problems before it goes live |
-
-## preflight
-
-Reads your project's code and tells you whether the website is ready to go live. The skill file is written in Roman Urdu.
-
-### What it checks
+## What it checks
 
 **Security**
 - API keys and passwords visible in JavaScript or HTML
@@ -34,7 +24,7 @@ Reads your project's code and tells you whether the website is ready to go live.
 - Images and 3D files over 1 MB
 - Title, meta description and alt text
 
-### What the report contains
+## What the report contains
 
 1. A clear verdict: **LIVE KAR SAKTE HAIN** (ready to go live) or **ABHI NAHI** (not yet)
 2. Problems in order of importance, each with the file, line number and fix
@@ -47,16 +37,16 @@ The skill tells Claude not to change any file without asking, and never to write
 ### Claude Code
 
 ```bash
-git clone https://github.com/webicrax/claude-skills.git
+git clone https://github.com/webicrax/preflight.git
 mkdir -p ~/.claude/skills
-cp -r claude-skills/preflight ~/.claude/skills/
+cp -r preflight/preflight ~/.claude/skills/
 ```
 
-On Windows, copy the `preflight` folder into `.claude\skills` inside your user folder.
+On Windows, copy the inner `preflight` folder (the one with `SKILL.md`) into `.claude\skills` inside your user folder.
 
 ### Claude app
 
-Zip the `preflight` folder and upload it to your skills.
+Zip the inner `preflight` folder (the one with `SKILL.md`) and upload it to your skills.
 
 ## Usage
 
