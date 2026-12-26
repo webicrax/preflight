@@ -1,9 +1,9 @@
 ---
-name: site-check
+name: webicrax-preflight
 description: Website ko live karne se pehle security, paths, mobile aur SEO ke liye check karta hai. Use when the user says site check karo, live karne se pehle dekho, or asks for a pre-launch review.
 ---
 
-# Site Check
+# Webicrax Preflight
 
 Project folder check karo. Agar yahan kuch likha ho to sirf wahi check karo: $ARGUMENTS
 
