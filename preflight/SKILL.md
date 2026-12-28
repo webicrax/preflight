@@ -1,36 +1,38 @@
 ---
 name: preflight
-description: Website ko live karne se pehle security, paths, mobile aur SEO ke liye check karta hai. Use when the user says site check karo, live karne se pehle dekho, or asks for a pre-launch review.
+description: Checks a website's code before it goes live for security, broken paths, mobile and SEO problems. Use when the user asks for a pre-launch review, says "check my site before launch", or says "site check karo".
 ---
 
 # Preflight
 
-Project folder check karo. Agar yahan kuch likha ho to sirf wahi check karo: $ARGUMENTS
+Check the project folder. If anything is written here, check only that part: $ARGUMENTS
+
+Write the report in the language the user writes in.
 
 ## Security
-- API keys ya passwords jo JavaScript ya HTML mein nazar aa rahe hon
-- SQL queries jo prepared statements ke baghair hon
-- User ka input jo escape kiye baghair page par print ho (XSS)
-- Admin pages jo login check ke baghair khul jayein
-- Forms mein CSRF token, aur file upload par type aur size ki limit
-- .env, .sql, .zip ya .git jo public folder mein pare hon
-- display_errors jo live site par on ho
+- API keys or passwords visible in JavaScript or HTML
+- SQL queries without prepared statements
+- User input printed on a page without escaping (XSS)
+- Admin pages that open without a login check
+- CSRF tokens in forms, and type and size limits on file uploads
+- .env, .sql, .zip or .git left in a public folder
+- display_errors left on for the live site
 
-Report mein kisi password ya API key ki poori value kabhi na likho. Sirf file aur line number batao.
+Never write the full value of a password or API key in the report. Give only the file and line number.
 
-## Live hone par tootne wali cheezein
-- localhost ya computer ke path jo code mein reh gaye hon
-- Links aur images jo subfolder (jaise /koonj) mein na chalein
-- File names mein bare aur chote huroof ka farq
-- Supplier API band ho to page crash na ho, saaf message aaye
+## Things that break after launch
+- localhost or local computer paths left in the code
+- Links and images that fail in a subfolder (such as /shop)
+- Upper and lower case mismatches in file names
+- Pages that crash when a supplier API is down, instead of showing a clear message
 
-## Mobile, speed aur SEO
-- Viewport tag, chhoti screen par layout
-- 1 MB se bari images aur 3D files
-- Title, meta description aur alt text
+## Mobile, speed and SEO
+- Viewport tag, and layout on a small screen
+- Images and 3D files over 1 MB
+- Title, meta description and alt text
 
 ## Report
-1. Pehle batao: LIVE KAR SAKTE HAIN ya ABHI NAHI.
-2. Masle ahmiyat ke hisab se: file, line number, aur fix.
-3. Jo check na ho saka, woh saaf likho.
-4. Poochhe baghair koi file change na karo.
+1. Start with the verdict: READY TO GO LIVE or NOT YET. In Roman Urdu: LIVE KAR SAKTE HAIN or ABHI NAHI.
+2. List the problems in order of importance: file, line number and fix.
+3. Say clearly what could not be checked.
+4. Do not change any file without asking.

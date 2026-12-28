@@ -1,6 +1,6 @@
 # preflight
 
-A skill for Claude that checks a website before it goes live. It reads your project's code and tells you whether the website is ready to go live. The [skill file](preflight/SKILL.md) is written in Roman Urdu.
+A skill for Claude that checks a website before it goes live. It reads your project's code and tells you whether the website is ready to go live. The instructions are in the [skill file](preflight/SKILL.md).
 
 ## What it checks
 
@@ -26,9 +26,11 @@ A skill for Claude that checks a website before it goes live. It reads your proj
 
 ## What the report contains
 
-1. A clear verdict: **LIVE KAR SAKTE HAIN** (ready to go live) or **ABHI NAHI** (not yet)
+1. A clear verdict: **READY TO GO LIVE** or **NOT YET**
 2. Problems in order of importance, each with the file, line number and fix
 3. Anything that could not be checked
+
+The report comes in the language you write in. In Roman Urdu, the verdict is **LIVE KAR SAKTE HAIN** or **ABHI NAHI**.
 
 The skill tells Claude not to change any file without asking, and never to write a full password or API key in the report.
 
@@ -62,7 +64,7 @@ To check only one part:
 /preflight admin
 ```
 
-In the Claude app, attach your project files and write: **site check karo**
+In the Claude app, attach your project files and write: **check my site before launch**
 
 ## Note
 
